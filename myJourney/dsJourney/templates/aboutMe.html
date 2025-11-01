@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Me</title>
+
+    <!-- Purple-themed About Me page -->
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f3e6fa;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #6a0dad;
+            color: white;
+            padding: 35px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+        .card {
+            background-color: white;
+            max-width: 700px;
+            margin: 40px auto;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+        img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #b57edc;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #6a0dad;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 10px 0;
+            text-align: justify;
+        }
+        .bio {
+            margin-top: 20px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 8px 15px;
+            background-color: #6a0dad;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            background-color: #b57edc;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #6a0dad;
+            color: white;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>About Me</h1>
+    </header>
+
+    <!-- About Me card -->
+    <div class="card">
+        <!-- Profile Image -->
+        <img src="{% static 'images/myphoto.jpg' %}" alt="{{ about.name }} Photo">
+
+        <!-- Basic info -->
+        <h2>Profile</h2>
+        <p><b>Degree:</b> {{ about.degree }}</p>
+        <p><b>College:</b> {{ about.college }}</p>
+        <p><b>Location:</b> {{ about.dzongkhag }}</p>
+
+        <!-- Hobbies and description -->
+        <div class="bio">
+            <p><b>Hobbies:</b> {{ about.hobbies }}</p>
+            <p>{{ about.description }}</p>
+        </div>
+
+        <!-- Back button -->
+        <a href="{% url 'index' %}">← Back to Learning Journey</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Dorji Seldron | My Learning Journey Project
+    </footer>
+
+</body>
+</html>

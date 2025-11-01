@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Learning Journey - Dorji Seldron</title>
+
+    <!-- Purple-themed CSS -->
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f3e6fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #6a0dad;
+            color: white;
+            text-align: center;
+            padding: 35px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+        header p {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        h2.section-title {
+            color: #6a0dad;
+            font-size: 28px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #b57edc;
+            padding-bottom: 5px;
+        }
+
+        .journey-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .journey-card {
+            background-color: #f8f5fb;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .journey-card:hover {
+            transform: translateY(-3px);
+        }
+        .journey-card strong {
+            font-size: 18px;
+            color: #4b0071;
+        }
+        .journey-card small {
+            color: #555;
+        }
+
+        /* Admin screenshots layout */
+        .admin-screenshots {
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .screenshot-pair {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+            background-color: #f8f5fb;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .screenshot-pair img {
+            width: 45%;
+            max-width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .screenshot-pair img:hover {
+            transform: scale(1.03);
+        }
+
+        .admin-screenshots p {
+            font-weight: bold;
+            color: #6a0dad;
+            margin: 0 0 8px 10px;
+        }
+
+        /* About Me link */
+        .about-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .about-link a {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #6a0dad;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .about-link a:hover {
+            background-color: #b57edc;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #6a0dad;
+            color: white;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        /* Responsive fix */
+        @media (max-width: 768px) {
+            .screenshot-pair {
+                flex-direction: column;
+                align-items: center;
+            }
+            .screenshot-pair img {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Dorji Seldron’s Learning Journey</h1>
+        <p>Building my path in Django and web development 🌸</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Learning Progress -->
+        <h2 class="section-title">My Learning Progress</h2>
+        <div class="journey-list">
+            {% for journey in journeys %}
+                <div class="journey-card">
+                    <strong>{{ journey.title }}</strong><br>
+                    {{ journey.description }}<br>
+                    <small><i>{{ journey.date }}</i></small>
+                </div>
+            {% empty %}
+                <p>No learning updates yet. Add your journey from the Admin Panel!</p>
+            {% endfor %}
+        </div>
+
+        <!-- Admin Screenshots Section -->
+        <div class="admin-screenshots">
+            <h2 class="section-title">Admin Interface Screenshots</h2>
+
+            <p>Admin Dashboard:</p>
+            <img src="{% static 'images/admin_dashboard.png' %}" alt="Admin Dashboard Screenshot">
+
+            <p>LearningJourney Model Page:</p>
+            <div class="screenshot-pair">
+                <img src="{% static 'images/admin_model_learningjourney.png' %}" alt="LearningJourney Model Screenshot">
+                <!-- image beside LearningJourney model -->
+                <img src="{% static 'images/learningjourney_page.png' %}" alt="Learning Journey Page Placeholder">
+            </div>
+
+            <p>AboutMe Model Page:</p>
+            <div class="screenshot-pair">
+                <img src="{% static 'images/admin_model_aboutme.png' %}" alt="AboutMe Model Screenshot">
+                <!-- image beside AboutMe model -->
+                <img src="{% static 'images/aboutme_page.png' %}" alt="About Me Page Placeholder">
+            </div>
+        </div>
+
+        <!-- About Me link -->
+        <div class="about-link">
+            <a href="{% url 'aboutMe' %}">Learn more about me →</a>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2025 Dorji Seldron | My Learning Journey Project
+    </footer>
+
+</body>
+</html>
